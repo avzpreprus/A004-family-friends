@@ -185,25 +185,6 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.audio-btn {
-  margin-top: 23px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 50%;
-  width: 46px;
-  height: 46px;
-  font-size: 19px;
-  cursor: pointer;
-  color: var(--accent);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.audio-btn:hover {
-  background: var(--accent-light);
-}
-
 .hint {
   text-align: center;
   font-size: 12px;
@@ -387,9 +368,6 @@ h1 {
         family
       </div>
 
-      <button class="audio-btn" id="audioBtn"
-              aria-label="Listen to Russian pronunciation"
-              title="Listen to Russian pronunciation">♫</button>
 
     </div>
 
@@ -431,8 +409,6 @@ h1 {
 
       <div class="quiz-word" id="quizWord">семья́</div>
 
-      <button class="audio-btn" id="quizAudio"
-              aria-label="Listen to Russian pronunciation">♫</button>
 
     </div>
 
@@ -791,80 +767,7 @@ $("unknownBtn").onclick = nextCard;
 // Google Translate TTS + browser fallback
 // ==========================================
 
-let currentAudio = null;
 
-function speakRussian(text) {
-
-  if (!text) return;
-
-  // Stop previous audio
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio = null;
-  }
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  const googleURL =
-    "https://translate.google.com/translate_tts" +
-    "?ie=UTF-8&client=tw-ob&tl=ru&q=" +
-    encodeURIComponent(text);
-
-  const audio = new Audio(googleURL);
-
-  currentAudio = audio;
-
-  audio.play().catch(() => {
-
-    // Browser speech synthesis fallback
-
-    if (!("speechSynthesis" in window)) {
-      alert("Audio is not available on this device.");
-      return;
-    }
-
-    const voices = speechSynthesis.getVoices();
-
-    const russianVoice = voices.find(v =>
-      v.lang.toLowerCase() === "ru-ru"
-    ) || voices.find(v =>
-      v.lang.toLowerCase().startsWith("ru")
-    );
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.lang = "ru-RU";
-    utterance.rate = 0.85;
-
-    if (russianVoice) {
-      utterance.voice = russianVoice;
-    }
-
-    speechSynthesis.speak(utterance);
-  });
-}
-
-
-// Always pronounce the Russian version,
-// regardless of the current card direction.
-
-$("audioBtn").onclick = event => {
-
-  event.stopPropagation();
-
-  const word = lessons[currentLesson].words[cardIndex];
-
-  speakRussian(word.ru);
-};
-
-$("quizAudio").onclick = () => {
-
-  if (quizQuestions[quizIndex]) {
-    speakRussian(quizQuestions[quizIndex].ru);
-  }
-};
 
 
 // ==========================================
@@ -913,9 +816,6 @@ function renderQuestion() {
   $("quizWord").textContent =
     direction === "ru" ? word.ru : word.en;
 
-  $("quizAudio").classList.toggle(
-    "hidden", direction !== "ru"
-  );
 
   $("quizCounter").textContent =
     "Question " + (quizIndex + 1) +
@@ -1016,9 +916,7 @@ function showQuizResult() {
   $("quizWord").textContent =
     score + " / " + quizQuestions.length;
 
-  $("quizAudio").classList.add("hidden");
-
-  $("options").innerHTML = "";
+   $("options").innerHTML = "";
 
   $("feedback").textContent =
     "Great work! Keep practising.";
