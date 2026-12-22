@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russian Vocabulary Practice</title>
+
+<style>
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --text: #252525;
+  --muted: #888888;
+  --accent: #617d70;
+  --accent-light: #eaf0ec;
+  --border: #e9e9e6;
+  --wrong: #c66b62;
+  --correct: #5b8b70;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+button, select { font: inherit; }
+
+.container {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 32px 22px 60px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .3px;
+}
+
+.level {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -.7px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.lesson-select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.tab {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  padding: 12px 5px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.direction {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.direction button {
+  flex: 1;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.direction button.active {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.progress {
+  height: 5px;
+  background: #e8e8e5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 27px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .3s;
+}
+
+.flashcard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  min-height: 265px;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 24px;
+}
+
+.word {
+  font-size: clamp(30px, 7vw, 43px);
+  font-weight: 600;
+  margin-bottom: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.translation {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.audio-btn {
+  margin-top: 23px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 19px;
+  cursor: pointer;
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.audio-btn:hover {
+  background: var(--accent-light);
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 13px 0 23px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.quiz-question {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 35px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quiz-word {
+  font-size: clamp(25px, 6vw, 35px);
+  font-weight: 600;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.option {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 55px;
+  overflow-wrap: anywhere;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.option.correct {
+  background: #edf4ef;
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.option.wrong {
+  background: #fbefed;
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+
+.feedback {
+  min-height: 40px;
+  text-align: center;
+  font-size: 14px;
+  padding: 15px 0 5px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.stat {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 8px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.hidden { display: none !important; }
+
+.footer {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 420px) {
+  .container { padding: 24px 16px 45px; }
+  h1 { font-size: 24px; }
+  .flashcard { min-height: 235px; }
+  .options { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <div class="logo">РУССКИЙ · PRACTICE</div>
+    <div class="level" id="levelLabel">A0 · VOCABULARY</div>
+  </div>
+
+  <h1 id="lessonTitle">Family & Friends</h1>
+  <div class="subtitle" id="lessonSubtitle">
+    Урок A004 · Семья и друзья
+  </div>
+
+  <select class="lesson-select" id="lessonSelect"></select>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="cards">Flashcards</button>
+    <button class="tab" data-mode="quiz">Practice</button>
+  </div>
+
+  <div class="direction" id="directionControls">
+    <button class="active" data-direction="ru">Russian → English</button>
+    <button data-direction="en">English → Russian</button>
+  </div>
+
+  <!-- FLASHCARDS -->
+
+  <div id="cardsMode">
+
+    <div class="progress-info">
+      <span id="cardCounter">Card 1 / 33</span>
+      <span id="knownCounter">Known: 0</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="cardProgress"></div>
+    </div>
+
+    <div class="flashcard" id="flashcard">
+
+      <div class="card-label" id="cardLabel">RUSSIAN</div>
+
+      <div class="word" id="cardWord">семья́</div>
+
+      <div class="translation hidden" id="cardTranslation">
+        family
+      </div>
+
+      <button class="audio-btn" id="audioBtn"
+              aria-label="Listen to Russian pronunciation"
+              title="Listen to Russian pronunciation">♫</button>
+
+    </div>
+
+    <div class="hint" id="cardHint">
+      Click the card to reveal the translation
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="previousBtn">← Previous</button>
+      <button class="btn primary" id="nextBtn">Next →</button>
+    </div>
+
+    <div class="controls" style="margin-top:10px">
+      <button class="btn" id="unknownBtn">Don't know yet</button>
+      <button class="btn" id="knownBtn">I know this ✓</button>
+    </div>
+
+  </div>
+
+
+  <!-- QUIZ -->
+
+  <div id="quizMode" class="hidden">
+
+    <div class="progress-info">
+      <span id="quizCounter">Question 1</span>
+      <span id="quizScore">Score: 0</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="quizProgress"></div>
+    </div>
+
+    <div class="quiz-question">
+
+      <div class="card-label" id="quizDirection">
+        WHAT DOES IT MEAN?
+      </div>
+
+      <div class="quiz-word" id="quizWord">семья́</div>
+
+      <button class="audio-btn" id="quizAudio"
+              aria-label="Listen to Russian pronunciation">♫</button>
+
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="btn primary" id="nextQuestion"
+            style="width:100%" disabled>
+      Next question →
+    </button>
+
+  </div>
+
+
+  <!-- STATISTICS -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-number" id="totalStat">33</div>
+      <div class="stat-label">TOTAL WORDS</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-number" id="knownStat">0</div>
+      <div class="stat-label">LEARNED</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-number" id="accuracyStat">0%</div>
+      <div class="stat-label">ACCURACY</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Russian Vocabulary Practice
+  </div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// 1. VOCABULARY DATABASE
+// Add new lessons here.
+// ==========================================
+
+const lessons = {
+
+  "A004": {
+    title: "Friends & Family",
+    subtitle: "Урок A004 · Друзья и семья",
+    level: "A0",
+
+    words: [
+      {ru:"семья́", en:"family"},
+      {ru:"роди́тели", en:"parents"},
+      {ru:"ма́ма", en:"mother, mom"},
+      {ru:"па́па", en:"father, dad"},
+      {ru:"ба́бушка", en:"grandmother"},
+      {ru:"де́душка", en:"grandfather"},
+      {ru:"вну́к", en:"grandson"},
+      {ru:"вну́чка", en:"granddaughter"},
+      {ru:"брат", en:"brother"},
+      {ru:"сестра́", en:"sister"},
+      {ru:"друг", en:"male friend"},
+      {ru:"подру́га", en:"female friend"},
+      {ru:"друзья́", en:"friends"},
+      {ru:"фо́то", en:"photo"},
+      {ru:"университе́т", en:"university"},
+      {ru:"больни́ца", en:"hospital"},
+      {ru:"заво́д", en:"factory"},
+      {ru:"шко́ла", en:"school"},
+      {ru:"о́фис", en:"office"},
+      {ru:"до́ктор", en:"doctor"},
+      {ru:"инжене́р", en:"engineer"},
+      {ru:"учи́тель", en:"teacher (male)"},
+      {ru:"учи́тельница", en:"teacher (female)"},
+      {ru:"му́зыка", en:"music"},
+      {ru:"спорт", en:"sport"},
+      {ru:"кино́", en:"cinema, movies"},
+      {ru:"то́же", en:"also, too"},
+      {ru:"У меня́ есть…", en:"I have…"},
+      {ru:"У меня́ нет…", en:"I don't have…"},
+      {ru:"Э́то моя́ семья́.", en:"This is my family."},
+      {ru:"Э́то мой друг.", en:"This is my male friend."},
+      {ru:"Э́то моя́ подру́га.", en:"This is my female friend."},
+      {ru:"Э́то моё фо́то.", en:"This is my photo."}
+    ]
+  }
+
+  // NEW LESSONS WILL BE ADDED HERE
+
+};
+
+
+// ==========================================
+// 2. STATE
+// ==========================================
+
+let currentLesson = "";
+let currentMode = "cards";
+let direction = "ru";
+
+let cardIndex = 0;
+let isFlipped = false;
+
+let quizQuestions = [];
+let quizIndex = 0;
+let score = 0;
+let answered = false;
+
+let known = [];
+let correctAnswers = 0;
+let totalAnswers = 0;
+
+const $ = id => document.getElementById(id);
+
+
+// ==========================================
+// 3. PROGRESS STORAGE
+// ==========================================
+
+function storageKey() {
+  return "russian-practice-" + currentLesson;
+}
+
+function loadProgress() {
+
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(storageKey()) || "{}"
+    );
+
+    known = Array.isArray(data.known) ? data.known : [];
+    correctAnswers = Number(data.correctAnswers) || 0;
+    totalAnswers = Number(data.totalAnswers) || 0;
+
+  } catch(e) {
+    known = [];
+    correctAnswers = 0;
+    totalAnswers = 0;
+  }
+}
+
+function saveProgress() {
+
+  localStorage.setItem(storageKey(), JSON.stringify({
+    known,
+    correctAnswers,
+    totalAnswers
+  }));
+}
+
+
+// ==========================================
+// 4. LESSON SELECTION
+// ==========================================
+
+function initLessons() {
+
+  const select = $("lessonSelect");
+
+  Object.keys(lessons).forEach(id => {
+
+    const option = document.createElement("option");
+
+    option.value = id;
+    option.textContent = id + " — " + lessons[id].title;
+
+    select.appendChild(option);
+  });
+
+  const requested = new URLSearchParams(location.search)
+    .get("lesson");
+
+  currentLesson = lessons[requested] ?
+    requested : Object.keys(lessons)[0];
+
+  if (!currentLesson) {
+    $("lessonTitle").textContent = "No lessons available";
+    $("lessonSubtitle").textContent = "Please check back later.";
+    return;
+  }
+
+  select.value = currentLesson;
+
+  select.addEventListener("change", () => {
+
+    const url = new URL(location.href);
+
+    url.searchParams.set("lesson", select.value);
+
+    location.href = url.toString();
+  });
+
+  loadLesson();
+}
+
+function loadLesson() {
+
+  const lesson = lessons[currentLesson];
+
+  $("lessonTitle").textContent = lesson.title;
+  $("lessonSubtitle").textContent = lesson.subtitle;
+  $("levelLabel").textContent = lesson.level + " · VOCABULARY";
+
+  cardIndex = 0;
+  isFlipped = false;
+
+  loadProgress();
+  renderCard();
+  updateStats();
+}
+
+
+// ==========================================
+// 5. DIRECTION
+// ==========================================
+
+document.querySelectorAll("[data-direction]").forEach(btn => {
+
+  btn.onclick = () => {
+
+    direction = btn.dataset.direction;
+
+    document.querySelectorAll("[data-direction]")
+      .forEach(b => b.classList.toggle(
+        "active", b === btn
+      ));
+
+    cardIndex = 0;
+    isFlipped = false;
+
+    renderCard();
+
+    if (currentMode === "quiz") {
+      startQuiz();
+    }
+  };
+});
+
+
+// ==========================================
+// 6. FLASHCARDS
+// ==========================================
+
+function renderCard() {
+
+  const words = lessons[currentLesson].words;
+
+  if (!words.length) return;
+
+  const word = words[cardIndex];
+
+  const showRussian = direction === "ru" ?
+    !isFlipped : isFlipped;
+
+  $("cardWord").textContent = word.ru;
+  $("cardTranslation").textContent = word.en;
+
+  $("cardWord").classList.toggle(
+    "hidden", !showRussian
+  );
+
+  $("cardTranslation").classList.toggle(
+    "hidden", showRussian
+  );
+
+  $("cardLabel").textContent = showRussian ?
+    "RUSSIAN" : "ENGLISH";
+
+  $("cardHint").textContent = isFlipped ?
+    "Click the card to return" :
+    "Click the card to reveal the answer";
+
+  $("cardCounter").textContent =
+    "Card " + (cardIndex + 1) + " / " + words.length;
+
+  $("knownCounter").textContent =
+    "Known: " + known.length;
+
+  $("cardProgress").style.width =
+    ((cardIndex + 1) / words.length * 100) + "%";
+
+  $("previousBtn").disabled = cardIndex === 0;
+  $("nextBtn").disabled = cardIndex === words.length - 1;
+}
+
+function flipCard() {
+
+  isFlipped = !isFlipped;
+  renderCard();
+}
+
+$("flashcard").addEventListener("click", flipCard);
+
+function nextCard() {
+
+  const words = lessons[currentLesson].words;
+
+  if (cardIndex < words.length - 1) {
+    cardIndex++;
+    isFlipped = false;
+    renderCard();
+  }
+}
+
+$("previousBtn").onclick = () => {
+
+  if (cardIndex > 0) {
+    cardIndex--;
+    isFlipped = false;
+    renderCard();
+  }
+};
+
+$("nextBtn").onclick = nextCard;
+
+
+// Mark a word as learned
+
+$("knownBtn").onclick = () => {
+
+  const word = lessons[currentLesson].words[cardIndex].ru;
+
+  if (!known.includes(word)) {
+    known.push(word);
+  }
+
+  saveProgress();
+  updateStats();
+
+  if (cardIndex < lessons[currentLesson].words.length - 1) {
+    cardIndex++;
+  } else {
+    cardIndex = 0;
+  }
+
+  isFlipped = false;
+  renderCard();
+};
+
+
+// If unknown, simply move to the next card.
+// The word remains in the vocabulary.
+
+$("unknownBtn").onclick = nextCard;
+
+
+// ==========================================
+// 7. RUSSIAN AUDIO
+// Google Translate TTS + browser fallback
+// ==========================================
+
+let currentAudio = null;
+
+function speakRussian(text) {
+
+  if (!text) return;
+
+  // Stop previous audio
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  const googleURL =
+    "https://translate.google.com/translate_tts" +
+    "?ie=UTF-8&client=tw-ob&tl=ru&q=" +
+    encodeURIComponent(text);
+
+  const audio = new Audio(googleURL);
+
+  currentAudio = audio;
+
+  audio.play().catch(() => {
+
+    // Browser speech synthesis fallback
+
+    if (!("speechSynthesis" in window)) {
+      alert("Audio is not available on this device.");
+      return;
+    }
+
+    const voices = speechSynthesis.getVoices();
+
+    const russianVoice = voices.find(v =>
+      v.lang.toLowerCase() === "ru-ru"
+    ) || voices.find(v =>
+      v.lang.toLowerCase().startsWith("ru")
+    );
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "ru-RU";
+    utterance.rate = 0.85;
+
+    if (russianVoice) {
+      utterance.voice = russianVoice;
+    }
+
+    speechSynthesis.speak(utterance);
+  });
+}
+
+
+// Always pronounce the Russian version,
+// regardless of the current card direction.
+
+$("audioBtn").onclick = event => {
+
+  event.stopPropagation();
+
+  const word = lessons[currentLesson].words[cardIndex];
+
+  speakRussian(word.ru);
+};
+
+$("quizAudio").onclick = () => {
+
+  if (quizQuestions[quizIndex]) {
+    speakRussian(quizQuestions[quizIndex].ru);
+  }
+};
+
+
+// ==========================================
+// 8. QUIZ
+// ==========================================
+
+function shuffle(array) {
+
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function startQuiz() {
+
+  quizQuestions = shuffle(lessons[currentLesson].words);
+
+  quizIndex = 0;
+  score = 0;
+
+  $("nextQuestion").textContent = "Next question →";
+
+  $("nextQuestion").onclick = () => {
+    quizIndex++;
+    renderQuestion();
+  };
+
+  showMode("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+
+  if (quizIndex >= quizQuestions.length) {
+    showQuizResult();
+    return;
+  }
+
+  answered = false;
+
+  const word = quizQuestions[quizIndex];
+
+  $("quizDirection").textContent =
+    direction === "ru" ?
+    "WHAT DOES IT MEAN?" :
+    "WHAT IS THE RUSSIAN WORD?";
+
+  $("quizWord").textContent =
+    direction === "ru" ? word.ru : word.en;
+
+  $("quizAudio").classList.toggle(
+    "hidden", direction !== "ru"
+  );
+
+  $("quizCounter").textContent =
+    "Question " + (quizIndex + 1) +
+    " / " + quizQuestions.length;
+
+  $("quizScore").textContent = "Score: " + score;
+
+  $("quizProgress").style.width =
+    (quizIndex / quizQuestions.length * 100) + "%";
+
+  $("feedback").textContent = "";
+  $("nextQuestion").disabled = true;
+
+  const words = lessons[currentLesson].words;
+
+  const distractors = shuffle(
+    words.filter(w => w.ru !== word.ru)
+  ).slice(0, 3);
+
+  const choices = shuffle([word, ...distractors]);
+
+  const options = $("options");
+
+  options.innerHTML = "";
+
+  choices.forEach(choice => {
+
+    const btn = document.createElement("button");
+
+    btn.className = "option";
+
+    btn.textContent =
+      direction === "ru" ? choice.en : choice.ru;
+
+    btn.onclick = () => checkAnswer(btn, choice, word);
+
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer(button, choice, correct) {
+
+  if (answered) return;
+
+  answered = true;
+
+  const isCorrect = choice.ru === correct.ru;
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.disabled = true;
+  });
+
+  if (isCorrect) {
+
+    button.classList.add("correct");
+
+    $("feedback").textContent = "Correct! Отлично!";
+
+    score++;
+    correctAnswers++;
+
+    if (!known.includes(correct.ru)) {
+      known.push(correct.ru);
+    }
+
+  } else {
+
+    button.classList.add("wrong");
+
+    const correctAnswer =
+      direction === "ru" ? correct.en : correct.ru;
+
+    $("feedback").textContent =
+      "Not quite. Correct answer: " + correctAnswer;
+
+    document.querySelectorAll(".option").forEach(btn => {
+
+      if (btn.textContent === correctAnswer) {
+        btn.classList.add("correct");
+      }
+    });
+  }
+
+  totalAnswers++;
+
+  saveProgress();
+  updateStats();
+
+  $("quizScore").textContent = "Score: " + score;
+
+  $("nextQuestion").disabled = false;
+}
+
+function showQuizResult() {
+
+  $("quizDirection").textContent = "YOUR RESULT";
+
+  $("quizWord").textContent =
+    score + " / " + quizQuestions.length;
+
+  $("quizAudio").classList.add("hidden");
+
+  $("options").innerHTML = "";
+
+  $("feedback").textContent =
+    "Great work! Keep practising.";
+
+  $("quizProgress").style.width = "100%";
+
+  $("nextQuestion").disabled = false;
+  $("nextQuestion").textContent = "Try again";
+
+  $("nextQuestion").onclick = startQuiz;
+}
+
+
+// ==========================================
+// 9. NAVIGATION
+// ==========================================
+
+function showMode(mode) {
+
+  currentMode = mode;
+
+  $("cardsMode").classList.toggle(
+    "hidden", mode !== "cards"
+  );
+
+  $("quizMode").classList.toggle(
+    "hidden", mode !== "quiz"
+  );
+
+  $("directionControls").classList.toggle(
+    "hidden", mode === "quiz"
+  );
+
+  document.querySelectorAll(".tab").forEach(tab => {
+
+    tab.classList.toggle(
+      "active", tab.dataset.mode === mode
+    );
+  });
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+
+  tab.onclick = () => {
+
+    if (tab.dataset.mode === "quiz") {
+      startQuiz();
+    } else {
+      showMode("cards");
+      renderCard();
+    }
+  };
+});
+
+
+// ==========================================
+// 10. STATISTICS
+// ==========================================
+
+function updateStats() {
+
+  const total = lessons[currentLesson].words.length;
+
+  $("totalStat").textContent = total;
+
+  $("knownStat").textContent = known.length;
+
+  $("accuracyStat").textContent = totalAnswers ?
+    Math.round(correctAnswers / totalAnswers * 100) + "%" :
+    "0%";
+
+  $("knownCounter").textContent =
+    "Known: " + known.length;
+}
+
+
+// ==========================================
+// 11. START
+// ==========================================
+
+initLessons();
+
+</script>
+
+</body>
+</html>
